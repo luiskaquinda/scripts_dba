@@ -1,0 +1,24 @@
+drwxr-xr-x. 3 oracle oracle 23 Nov 19 16:05 ..
+drwxr-xr-x. 2 oracle oracle  6 Nov 19 16:05 .
+[oracle@ip-10-166-132-86 ONLINELOG]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$ tar -cvzf /FRA/t24prd_20261127_antes.tgz 20261127
+tar: 20261127: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 5583384
+-rw-------.  1 oracle oinstall      28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall 5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oracle           23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root           4096 Nov 25 12:58 ..
+drwxrwxr-x.  4 oracle oinstall        109 Nov 30 07:13 .
+drwxr-xr-x.  2 oracle oinstall          6 Nov 30 07:15 T24BKP
+-rw-r--r--.  1 oracle oracle           45 Nov 30 07:18 t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ tar -cvzf /FRA/t24prd_20261127_antes.tgz /FRA
+tar: Removing leading `/' from member names
+/FRA/
+/FRA/nohup.out
+/FRA/oem_20261004.tgz
+
