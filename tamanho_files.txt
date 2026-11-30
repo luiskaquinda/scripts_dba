@@ -1,29 +1,32 @@
 [oracle@ip-10-166-132-86 ~]$
 [oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   16M   31G   1% /dev/shm
+tmpfs            13G  149M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   41G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    5.1T  4.9T  172G  97% /T24DEV1
+/dev/nvme2n1    3.0T  1.9T  1.2T  62% /FRA
+/dev/nvme4n1    5.1T  4.8T  229G  96% /T24DEV2
 [oracle@ip-10-166-132-86 ~]$
 [oracle@ip-10-166-132-86 ~]$
 [oracle@ip-10-166-132-86 ~]$
-[oracle@ip-10-166-132-86 ~]$ sqlplus / as sysdba
-
-SQL*Plus: Release 19.0.0.0.0 - Production on Mon Nov 30 17:20:00 2026
-Version 19.3.0.0.0
-
-Copyright (c) 1982, 2019, Oracle.  All rights reserved.
-
-
-Connected to:
-Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
-Version 19.3.0.0.0
-
-SQL>
-SQL>
-SQL> select round(sum(sz)/1024/1024/1024) gb, count(*) ficheiros
-from (select file#, max(datafile_blocks*block_size) sz from v$backup_datafile group by file#);  2
-
-        GB  FICHEIROS
----------- ----------
-      5229        178
-
-SQL>
-SQL>
-SQL>
+[oracle@ip-10-166-132-86 ~]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   16M   31G   1% /dev/shm
+tmpfs            13G  149M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   41G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    6.0T  4.9T  1.2T  81% /T24DEV1
+/dev/nvme2n1    3.0T  1.9T  1.2T  62% /FRA
+/dev/nvme4n1    6.0T  4.8T  1.3T  80% /T24DEV2
+[oracle@ip-10-166-132-86 ~]$
