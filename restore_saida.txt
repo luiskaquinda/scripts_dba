@@ -1,0 +1,156 @@
+
+RMAN> LIST BACKUP SUMMARY;
+
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+24030   B  F  A DISK        28-NOV-26       1       1       NO         T24PRD_20261127_SPF
+24348   B  F  A DISK        27-NOV-26       14      1       YES        T24PRD_20261127_FULL
+24350   B  F  A DISK        27-NOV-26       14      1       YES        T24PRD_20261127_FULL
+24359   B  F  A DISK        28-NOV-26       15      1       YES        T24PRD_20261127_FULL
+24370   B  F  A DISK        28-NOV-26       16      1       YES        T24PRD_20261127_FULL
+24374   B  F  A DISK        28-NOV-26       15      1       YES        T24PRD_20261127_FULL
+24375   B  F  A DISK        28-NOV-26       15      1       YES        T24PRD_20261127_FULL
+24387   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24388   B  F  A DISK        28-NOV-26       16      1       YES        T24PRD_20261127_FULL
+24391   B  F  A DISK        28-NOV-26       16      1       YES        T24PRD_20261127_FULL
+24393   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24395   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24397   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24400   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24403   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24404   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24405   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24406   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24407   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24408   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24409   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24411   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24412   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24413   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24414   B  F  A DISK        28-NOV-26       1       1       NO         T24PRD_20261127_CONTROL
+24484   B  A  A DISK        30-NOV-26       3       1       YES        T24PRD_20261127_ARC
+24511   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24523   B  A  A DISK        30-NOV-26       5       1       YES        T24PRD_20261127_ARC
+24524   B  A  A DISK        30-NOV-26       5       1       YES        T24PRD_20261127_ARC
+24525   B  A  A DISK        30-NOV-26       5       1       YES        T24PRD_20261127_ARC
+24528   B  A  A DISK        30-NOV-26       5       1       YES        T24PRD_20261127_ARC
+24529   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24530   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24532   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+24533   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24535   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24536   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+24537   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24539   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24540   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24542   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+24545   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24546   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24547   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+24548   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+24549   B  A  A DISK        30-NOV-26       6       1       YES        T24PRD_20261127_ARC
+24551   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+24552   B  A  A DISK        30-NOV-26       7       1       YES        T24PRD_20261127_ARC
+
+RMAN>
+
+RMAN>
+
+RMAN>
+
+
+RMAN>
+RMAN>
+
+RMAN> select round(sum(bytes)/1024/1024/1024) gb, count(*) ficheiros from v$datafile;
+
+        GB  FICHEIROS
+---------- ----------
+         0        177
+
+RMAN> RESTORE DATABASE FROM TAG 'T24PRD_20261127_FULL' PREVIEW SUMMARY;
+
+Starting restore at 30-NOV-26
+using channel ORA_DISK_1
+using channel ORA_DISK_2
+using channel ORA_DISK_3
+using channel ORA_DISK_4
+using channel ORA_DISK_5
+using channel ORA_DISK_6
+using channel ORA_DISK_7
+using channel ORA_DISK_8
+using channel ORA_DISK_9
+using channel ORA_DISK_10
+using channel ORA_DISK_11
+using channel ORA_DISK_12
+using channel ORA_DISK_13
+using channel ORA_DISK_14
+using channel ORA_DISK_15
+using channel ORA_DISK_16
+using channel ORA_DISK_17
+using channel ORA_DISK_18
+using channel ORA_DISK_19
+using channel ORA_DISK_20
+using channel ORA_DISK_21
+using channel ORA_DISK_22
+using channel ORA_DISK_23
+using channel ORA_DISK_24
+
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+24406   B  F  A DISK        27-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24403   B  F  A DISK        27-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24370   B  F  A DISK        27-NOV-26       16      1       YES        T24PRD_20261127_FULL
+24395   B  F  A DISK        27-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24350   B  F  A DISK        27-NOV-26       14      1       YES        T24PRD_20261127_FULL
+24393   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24387   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24405   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24408   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24409   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24407   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24413   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24412   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24411   B  F  A DISK        28-NOV-26       18      1       YES        T24PRD_20261127_FULL
+24397   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24400   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24404   B  F  A DISK        28-NOV-26       17      1       YES        T24PRD_20261127_FULL
+24388   B  F  A DISK        28-NOV-26       16      1       YES        T24PRD_20261127_FULL
+24391   B  F  A DISK        28-NOV-26       16      1       YES        T24PRD_20261127_FULL
+24375   B  F  A DISK        28-NOV-26       15      1       YES        T24PRD_20261127_FULL
+24374   B  F  A DISK        28-NOV-26       15      1       YES        T24PRD_20261127_FULL
+24359   B  F  A DISK        28-NOV-26       15      1       YES        T24PRD_20261127_FULL
+24348   B  F  A DISK        27-NOV-26       14      1       YES        T24PRD_20261127_FULL
+
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+24484   B  A  A DISK        30-NOV-26       3       1       YES        T24PRD_20261127_ARC
+recovery will be done up to SCN 633641801151
+Media recovery start SCN is 633641801151
+Recovery must be done beyond SCN 633641869833 to clear datafile fuzziness
+Finished restore at 30-NOV-26
+
+RMAN>
+
+RMAN>
+
+RMAN> quit
+
+
+Recovery Manager complete.
+[oracle@ip-10-166-132-86 ~]$ du -sh /T24DEV2/DATAFILE; df -h /T24DEV2
+4.8T    /T24DEV2/DATAFILE
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme4n1    5.1T  4.8T  229G  96% /T24DEV2
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
