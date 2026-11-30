@@ -1,0 +1,2443 @@
+
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   32M   31G   1% /dev/shm
+tmpfs            13G  141M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   40G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    5.1T  4.9T  172G  97% /T24DEV1
+/dev/nvme2n1    2.0T  1.6T  503G  76% /FRA
+/dev/nvme4n1    5.1T  4.9T  166G  97% /T24DEV2
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 743521424
+drwxr-xr-x.  4 oracle oinstall           30 Sep 23 17:26 20260923
+-rw-r--r--.  1 oracle oinstall 755646000911 Sep 28 13:16 t24prd_20260923_antes.tgz
+-rw-------.  1 oracle oinstall        28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall   5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oinstall           19 Oct  5 15:50 T24BKP
+drwxrwxr-x.  5 oracle oinstall          125 Nov 19 16:04 .
+drwxr-xr-x.  3 oracle oracle             23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root             4096 Nov 25 12:58 ..
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ rm t24prd_20260923_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 5583380
+drwxr-xr-x.  4 oracle oinstall         30 Sep 23 17:26 20260923
+-rw-------.  1 oracle oinstall      28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall 5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oinstall         19 Oct  5 15:50 T24BKP
+drwxr-xr-x.  3 oracle oracle           23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root           4096 Nov 25 12:58 ..
+drwxrwxr-x.  5 oracle oinstall         92 Nov 29 23:30 .
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   32M   31G   1% /dev/shm
+tmpfs            13G  141M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   40G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    5.1T  4.9T  172G  97% /T24DEV1
+/dev/nvme2n1    2.0T  842G  1.2T  42% /FRA
+/dev/nvme4n1    5.1T  4.9T  166G  97% /T24DEV2
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ aws configure list-profiles
+default
+[oracle@ip-10-166-132-86 FRA]$
+
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ aws configure list-profiles
+default
+t24bucket
+
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ aws s3 cp s3://amzn-s3-t24-bckt/Backup_Base_de_Dados/t24prd_20261127_antes.tgz /FRA/t24prd_20261127_antes.tgz --profile t24bucket
+download: s3://amzn-s3-t24-bckt/Backup_Base_de_Dados/t24prd_20261127_antes.tgz to ./t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$
+Network error: Software caused connection abort
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Session stopped
+    - Press <Return> to exit tab
+    - Press R to restart session
+    - Press S to save terminal output to file
+Authenticating with public key "Imported-Openssh-Key"
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v26.5 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to ec2-user@10.166.132.86                              │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✗                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✗  (disabled or not supported by server)      │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Register this system with Red Hat Insights: rhc connect
+
+Example:
+# rhc connect --activation-key <key> --organization <org>
+
+The rhc client and Red Hat Insights will enable analytics and additional
+management capabilities on your system.
+View your connected systems at https://console.redhat.com/insights
+
+You can learn more about how to register your system
+using rhc at https://red.ht/registration
+Last login: Sun Nov 29 23:13:01 2026 from 10.224.62.11
+[ec2-user@ip-10-166-132-86 ~]$ sudo sudo su -
+Last login: Sun Nov 29 23:13:12 SAST 2026 on pts/2
+[root@ip-10-166-132-86 ~]# su - oracle
+Last login: Sun Nov 29 23:13:20 SAST 2026 on pts/2
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltrah
+total 870G
+drwxr-xr-x.  4 oracle oinstall   30 Sep 23 17:26 20260923
+-rw-------.  1 oracle oinstall  28K Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall 5.4G Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oinstall   19 Oct  5 15:50 T24BKP
+drwxr-xr-x.  3 oracle oracle     23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root     4.0K Nov 25 12:58 ..
+-rw-r--r--.  1 oracle oracle   865G Nov 29 18:29 t24prd_20261127_antes.tgz
+drwxrwxr-x.  5 oracle oinstall  125 Nov 30 01:42 .
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ rm -rf 20260923
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 911773792
+-rw-------.  1 oracle oinstall        28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall   5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oinstall           19 Oct  5 15:50 T24BKP
+drwxr-xr-x.  3 oracle oracle             23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root             4096 Nov 25 12:58 ..
+-rw-r--r--.  1 oracle oracle   927935917815 Nov 29 18:29 t24prd_20261127_antes.tgz
+drwxrwxr-x.  4 oracle oinstall          109 Nov 30 07:13 .
+[oracle@ip-10-166-132-86 FRA]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   32M   31G   1% /dev/shm
+tmpfs            13G  141M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   40G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    5.1T  4.9T  172G  97% /T24DEV1
+/dev/nvme2n1    2.0T  890G  1.2T  44% /FRA
+/dev/nvme4n1    5.1T  4.9T  166G  97% /T24DEV2
+[oracle@ip-10-166-132-86 FRA]$ cd T24BKP
+[oracle@ip-10-166-132-86 T24BKP]$ ls -ltra
+total 0
+drwxr-xr-x. 3 oracle oinstall  19 Oct  5 15:50 .
+drwxr-xr-x. 3 oracle oinstall  17 Oct  5 15:50 daily
+drwxrwxr-x. 4 oracle oinstall 109 Nov 30 07:13 ..
+[oracle@ip-10-166-132-86 T24BKP]$
+[oracle@ip-10-166-132-86 T24BKP]$ cd daily
+[oracle@ip-10-166-132-86 daily]$ ls -ltra
+total 0
+drwxr-xr-x. 3 oracle oinstall 19 Oct  5 15:50 ..
+drwxr-xr-x. 3 oracle oinstall 22 Oct  5 15:50 oem
+drwxr-xr-x. 3 oracle oinstall 17 Oct  5 15:50 .
+[oracle@ip-10-166-132-86 daily]$
+[oracle@ip-10-166-132-86 daily]$ cd ..
+[oracle@ip-10-166-132-86 T24BKP]$ rm -rf *
+[oracle@ip-10-166-132-86 T24BKP]$ cd ..
+[oracle@ip-10-166-132-86 FRA]$ cd T24DEV1/
+[oracle@ip-10-166-132-86 T24DEV1]$
+[oracle@ip-10-166-132-86 T24DEV1]$
+[oracle@ip-10-166-132-86 T24DEV1]$ ls -ltrsh
+total 0
+0 drwxr-xr-x. 2 oracle oracle 6 Nov 19 16:05 ONLINELOG
+[oracle@ip-10-166-132-86 T24DEV1]$
+[oracle@ip-10-166-132-86 T24DEV1]$ cd ONLINELOG/
+[oracle@ip-10-166-132-86 ONLINELOG]$ ls -ltra
+total 0
+drwxr-xr-x. 3 oracle oracle 23 Nov 19 16:05 ..
+drwxr-xr-x. 2 oracle oracle  6 Nov 19 16:05 .
+[oracle@ip-10-166-132-86 ONLINELOG]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$ tar -cvzf /FRA/t24prd_20261127_antes.tgz 20261127
+tar: 20261127: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 5583384
+-rw-------.  1 oracle oinstall      28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall 5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oracle           23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root           4096 Nov 25 12:58 ..
+drwxrwxr-x.  4 oracle oinstall        109 Nov 30 07:13 .
+drwxr-xr-x.  2 oracle oinstall          6 Nov 30 07:15 T24BKP
+-rw-r--r--.  1 oracle oracle           45 Nov 30 07:18 t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ tar -cvzf /FRA/t24prd_20261127_antes.tgz /FRA
+tar: Removing leading `/' from member names
+/FRA/
+/FRA/nohup.out
+/FRA/oem_20261004.tgz
+/FRA/T24BKP/
+/FRA/T24DEV1/
+/FRA/T24DEV1/ONLINELOG/
+/FRA/t24prd_20261127_antes.tgz
+tar: /FRA/t24prd_20261127_antes.tgz: file changed as we read it
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 16752136
+-rw-------.  1 oracle oinstall       28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall  5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oracle            23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root            4096 Nov 25 12:58 ..
+drwxrwxr-x.  4 oracle oinstall         109 Nov 30 07:13 .
+drwxr-xr-x.  2 oracle oinstall           6 Nov 30 07:15 T24BKP
+-rw-r--r--.  1 oracle oracle   11436804173 Nov 30 07:24 t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ mkdir -p /FRA/20261127
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ cd ..
+[oracle@ip-10-166-132-86 /]$ ls -ltra
+total 5845508
+drwxr-xr-x.   2 root     root              6 Jun 25  2024 srv
+lrwxrwxrwx.   1 root     root              8 Jun 25  2024 sbin -> usr/sbin
+drwxr-xr-x.   2 root     root              6 Jun 25  2024 mnt
+drwxr-xr-x.   2 root     root              6 Jun 25  2024 media
+lrwxrwxrwx.   1 root     root              9 Jun 25  2024 lib64 -> usr/lib64
+lrwxrwxrwx.   1 root     root              7 Jun 25  2024 lib -> usr/lib
+lrwxrwxrwx.   1 root     root              7 Jun 25  2024 bin -> usr/bin
+dr-xr-xr-x.   2 root     root              6 Jun 25  2024 afs
+drwxr-xr-x.   3 oracle   oinstall         17 May 18  2026 u01
+drwxr-xr-x.  12 root     root            144 Jul 28 12:28 usr
+drwxr-xr-x.  19 root     root           4096 Sep 23 16:55 var
+-rw-r--r--.   1 ec2-user ec2-user  987700676 Sep 24 11:28 u01.tgz
+drwxr-xr-x.   2 root     root              6 Sep 24 12:52 DataBase
+drwxr-xr-x.   2 root     root              6 Sep 24 12:54 T24_Environment
+drwxr-xr-x.   2 ec2-user ec2-user          6 Sep 24 13:07 application
+drwxrwxr-x.   3 oracle   oinstall         21 Oct 16 12:04 u02
+-rwxrwxr-x.   1 oracle   oinstall 4998039697 Oct 19 20:14 u01_20261019.tgz
+drwxr-xr-x.   4 oracle   oinstall         37 Oct 22 11:08 fra
+drwxr-xr-x.   7 root     root             83 Oct 26 01:36 opt
+dr-xr-xr-x. 409 root     root              0 Nov 15 00:18 proc
+dr-xr-xr-x.  13 root     root              0 Nov 15 00:18 sys
+dr-xr-xr-x.   5 root     root           4096 Nov 15 00:18 boot
+dr-xr-x---.   7 root     root           4096 Nov 19 17:32 root
+drwxr-xr-x.   5 root     root             52 Nov 19 21:45 home
+drwxr-xr-x.   5 root     root             58 Nov 20 12:13 OLD
+drwxr-xr-x.  38 root     root           1160 Nov 20 23:41 run
+drwxr-xr-x.  10 oracle   oinstall        123 Nov 22 01:06 T24DEV1
+drwxr-xr-x.  16 root     root           3080 Nov 25 12:53 dev
+dr-xr-xr-x.  28 root     root           4096 Nov 25 12:58 ..
+dr-xr-xr-x.  28 root     root           4096 Nov 25 12:58 .
+drwxr-xr-x.   8 oracle   oinstall        119 Nov 26 09:59 T24DEV2
+drwxr-xr-x. 105 root     root           8192 Nov 27 10:13 etc
+drwxrwxrwt.  55 root     root           4096 Nov 30 07:23 tmp
+drwxrwxr-x.   5 oracle   oinstall        125 Nov 30 07:26 FRA
+[oracle@ip-10-166-132-86 /]$
+[oracle@ip-10-166-132-86 /]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 16752136
+-rw-------.  1 oracle oinstall       28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall  5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oracle            23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root            4096 Nov 25 12:58 ..
+drwxr-xr-x.  2 oracle oinstall           6 Nov 30 07:15 T24BKP
+-rw-r--r--.  1 oracle oracle   11436804173 Nov 30 07:24 t24prd_20261127_antes.tgz
+drwxr-xr-x.  2 oracle oracle             6 Nov 30 07:26 20261127
+drwxrwxr-x.  5 oracle oinstall         125 Nov 30 07:26 .
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ cd /FRA/20261127
+[oracle@ip-10-166-132-86 20261127]$ tar -xvzf /FRA/t24prd_20261127_antes.tgz
+FRA/
+FRA/nohup.out
+FRA/oem_20261004.tgz
+FRA/T24BKP/
+FRA/T24DEV1/
+FRA/T24DEV1/ONLINELOG/
+FRA/t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 20261127]$ ls -ltra
+total 0
+drwxr-xr-x. 4 oracle oracle   109 Nov 30 07:13 FRA
+drwxrwxr-x. 5 oracle oinstall 125 Nov 30 07:26 ..
+drwxr-xr-x. 3 oracle oracle    17 Nov 30 07:29 .
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$ cd FRA
+[oracle@ip-10-166-132-86 FRA]$ ls -ltrah
+total 11G
+-rw-------. 1 oracle oracle  28K Oct  2 01:43 nohup.out
+-rw-r--r--. 1 oracle oracle 5.4G Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x. 3 oracle oracle   23 Nov 19 16:05 T24DEV1
+drwxr-xr-x. 4 oracle oracle  109 Nov 30 07:13 .
+drwxr-xr-x. 2 oracle oracle    6 Nov 30 07:15 T24BKP
+-rw-r--r--. 1 oracle oracle 5.4G Nov 30 07:22 t24prd_20261127_antes.tgz
+drwxr-xr-x. 3 oracle oracle   17 Nov 30 07:29 ..
+[oracle@ip-10-166-132-86 FRA]$ pwd
+/FRA/20261127/FRA
+[oracle@ip-10-166-132-86 FRA]$ rm /FRA/t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ CD /FRA/
+-bash: CD: command not found
+[oracle@ip-10-166-132-86 FRA]$ cd /FRA/
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ aws s3 cp s3://amzn-s3-t24-bckt/Backup_Base_de_Dados/t24prd_20261127_antes.tgz /FRA/t24prd_20261127_antes.tgz --profile t24bucket
+fatal error: An error occurred (400) when calling the HeadObject operation: Bad Request
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ cd
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ aws s3 cp s3://amzn-s3-t24-bckt/Backup_Base_de_Dados/t24prd_20261127_antes.tgz /FRA/t24prd_20261127_antes.tgz --profile t24bucket
+download: s3://amzn-s3-t24-bckt/Backup_Base_de_Dados/t24prd_20261127_antes.tgz to ../../FRA/t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   32M   31G   1% /dev/shm
+tmpfs            13G  141M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   40G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    5.1T  4.9T  172G  97% /T24DEV1
+/dev/nvme2n1    2.0T  895G  1.2T  44% /FRA
+/dev/nvme4n1    5.1T  4.9T  166G  97% /T24DEV2
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltra
+total 911773792
+-rw-------.  1 oracle oinstall        28256 Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall   5717326588 Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oracle             23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root             4096 Nov 25 12:58 ..
+-rw-r--r--.  1 oracle oracle   927935917815 Nov 29 18:29 t24prd_20261127_antes.tgz
+drwxr-xr-x.  2 oracle oinstall            6 Nov 30 07:15 T24BKP
+drwxr-xr-x.  3 oracle oracle             17 Nov 30 07:29 20261127
+drwxrwxr-x.  5 oracle oinstall          125 Nov 30 09:39 .
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltrah
+total 870G
+-rw-------.  1 oracle oinstall  28K Oct  2 01:43 nohup.out
+-rw-r--r--.  1 oracle oinstall 5.4G Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x.  3 oracle oracle     23 Nov 19 16:05 T24DEV1
+dr-xr-xr-x. 28 root   root     4.0K Nov 25 12:58 ..
+-rw-r--r--.  1 oracle oracle   865G Nov 29 18:29 t24prd_20261127_antes.tgz
+drwxr-xr-x.  2 oracle oinstall    6 Nov 30 07:15 T24BKP
+drwxr-xr-x.  3 oracle oracle     17 Nov 30 07:29 20261127
+drwxrwxr-x.  5 oracle oinstall  125 Nov 30 09:39 .
+[oracle@ip-10-166-132-86 FRA]$ tar -xvzf /FRA/t24prd_20261127_antes.tgz
+20261127/
+20261127/full/
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_2_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_2_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_1_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_1_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_3_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_1_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_2_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_3_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_1_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_1_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_1_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_1_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_1_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_1_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_1_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_1_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_1_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_1_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_1_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_2_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_1_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_6_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_10_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_2_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_8_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_4_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_8_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_9_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_4_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_2_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_4_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_2_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_3_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_3_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_3_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_3_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_3_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_4_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_3_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_3_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_4_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_3_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_3_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_3_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_3_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_4_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_4_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_4_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_4_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_4_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_4_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_4_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_4_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_6_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_4_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_4_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_4_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_4_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_5_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_5_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_8_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_18_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_13_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_5_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_5_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_5_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_5_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_5_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_5_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_10_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_6_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_6_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_6_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_6_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_6_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_6_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_6_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_7_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_6_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_6_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_6_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_6_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_6_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_8_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_8_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_7_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_13_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_7_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_7_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_7_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_7_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_8_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_8_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_13_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_8_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_13_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_8_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_8_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_8_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_9_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_8_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_12_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_8_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_8_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_9_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_18_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_9_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_9_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_9_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_12_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_9_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_9_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_9_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_12_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_9_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_10_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_10_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_10_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_10_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_10_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_18_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_10_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_10_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_10_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_10_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_15_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_10_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_11_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_11_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_11_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_11_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_11_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_17_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_11_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_15_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_11_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_11_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_11_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_11_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_12_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_12_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_12_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_12_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_12_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_12_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_12_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_12_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_12_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_12_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_12_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_12_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_17_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_13_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_18_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_13_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_13_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_13_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_13_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_13_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_18_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_13_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_18_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_13_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_13_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_14_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_13_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_14_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_14_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_14_1
+20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_14_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_14_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_15_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_17_1
+20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_14_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_14_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_14_1
+20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_15_1
+20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_15_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_15_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_15_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_15_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_15_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_17_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_15_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_15_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_15_1
+20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_15_1
+20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_15_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_15_1
+20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_16_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_16_1
+20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_17_1
+20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_16_1
+20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_16_1
+20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_17_1
+20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_17_1
+20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_17_1
+20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_18_1
+20261127/full/t24prd_20261127_spf_antes_COB_3364865771_24923
+20261127/full/t24prd_20261127_ctf_antes_COB_3364865771_24924
+20261127/arch/
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_7_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_1_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_2_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_7_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_3_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_4_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_7_1
+20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_7_1
+20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_7_1
+20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_5_1
+20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_6_1
+20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_7_1
+20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_7_1
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs         31G     0   31G   0% /dev
+tmpfs            31G   32M   31G   1% /dev/shm
+tmpfs            13G  149M   13G   2% /run
+efivarfs        128K  4.3K  119K   4% /sys/firmware/efi/efivars
+/dev/nvme3n1p4  199G   40G  159G  21% /
+/dev/nvme3n1p3  960M  354M  607M  37% /boot
+/dev/nvme3n1p2  200M  7.7M  193M   4% /boot/efi
+tmpfs           6.2G     0  6.2G   0% /run/user/1000
+/dev/nvme1n1    5.1T  4.9T  172G  97% /T24DEV1
+/dev/nvme2n1    3.0T  1.9T  1.2T  62% /FRA
+/dev/nvme4n1    5.1T  4.9T  166G  97% /T24DEV2
+[oracle@ip-10-166-132-86 FRA]$ cd /FRA
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ ls -ltrah
+total 865G
+-rw-------.  1 oracle oinstall  28K Oct  2 01:43 nohup.out
+dr-xr-xr-x. 28 root   root     4.0K Nov 25 12:58 ..
+drwxr-xr-x.  5 oracle oracle     41 Nov 27 16:34 20261127
+-rw-r--r--.  1 oracle oracle   865G Nov 29 18:29 t24prd_20261127_antes.tgz
+drwxrwxr-x.  3 oracle oinstall   72 Nov 30 12:14 .
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$
+[oracle@ip-10-166-132-86 FRA]$ cd 20261127
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$ ls -ltrah
+total 48K
+drwxr-xr-x. 5 oracle oracle    41 Nov 27 16:34 .
+drwxr-xr-x. 2 oracle oracle   28K Nov 28 01:50 full
+drwxr-xr-x. 2 oracle oracle   12K Nov 28 03:26 arch
+drwxr-xr-x. 4 oracle oracle   109 Nov 30 07:13 FRA
+drwxrwxr-x. 3 oracle oinstall  72 Nov 30 12:14 ..
+[oracle@ip-10-166-132-86 20261127]$ cd FRA
+[oracle@ip-10-166-132-86 FRA]$ ls -ltrah
+total 11G
+-rw-------. 1 oracle oracle  28K Oct  2 01:43 nohup.out
+-rw-r--r--. 1 oracle oracle 5.4G Oct  5 15:41 oem_20261004.tgz
+drwxr-xr-x. 3 oracle oracle   23 Nov 19 16:05 T24DEV1
+drwxr-xr-x. 5 oracle oracle   41 Nov 27 16:34 ..
+drwxr-xr-x. 4 oracle oracle  109 Nov 30 07:13 .
+drwxr-xr-x. 2 oracle oracle    6 Nov 30 07:15 T24BKP
+-rw-r--r--. 1 oracle oracle 5.4G Nov 30 07:22 t24prd_20261127_antes.tgz
+[oracle@ip-10-166-132-86 FRA]$ cd ..
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$ cd full/
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$ ls -ltrah
+total 743G
+drwxr-xr-x. 5 oracle oracle   41 Nov 27 16:34 ..
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:30 t24prd_20261127_full_antes_COB_a558gmkd_24901_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_aa58gmkg_24906_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_aj58gmkr_24915_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_ag58gmkn_24912_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_ah58gmkp_24913_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_ab58gmkh_24907_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_ap58gml6_24921_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_a758gmke_24903_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_a658gmke_24902_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_a458gmkd_24900_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_a858gmkf_24904_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_ac58gmkh_24908_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:31 t24prd_20261127_full_antes_COB_ae58gmkk_24910_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_ak58gmkt_24916_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_a958gmkf_24905_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_aq58gml7_24922_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_am58gml1_24918_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_ad58gmkj_24909_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_al58gmkv_24917_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:32 t24prd_20261127_full_antes_COB_ai58gmkq_24914_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:33 t24prd_20261127_full_antes_COB_af58gmkm_24911_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:33 t24prd_20261127_full_antes_COB_ao58gml4_24920_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:33 t24prd_20261127_full_antes_COB_an58gml2_24919_1_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:48 t24prd_20261127_full_antes_COB_a558gmkd_24901_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:48 t24prd_20261127_full_antes_COB_ah58gmkp_24913_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:48 t24prd_20261127_full_antes_COB_aj58gmkr_24915_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:48 t24prd_20261127_full_antes_COB_aa58gmkg_24906_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:48 t24prd_20261127_full_antes_COB_ag58gmkn_24912_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:48 t24prd_20261127_full_antes_COB_a858gmkf_24904_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_a658gmke_24902_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_a758gmke_24903_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_ap58gml6_24921_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_ab58gmkh_24907_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_ak58gmkt_24916_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_ae58gmkk_24910_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_a958gmkf_24905_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:49 t24prd_20261127_full_antes_COB_ad58gmkj_24909_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:50 t24prd_20261127_full_antes_COB_am58gml1_24918_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:50 t24prd_20261127_full_antes_COB_ac58gmkh_24908_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:50 t24prd_20261127_full_antes_COB_al58gmkv_24917_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:50 t24prd_20261127_full_antes_COB_a458gmkd_24900_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:50 t24prd_20261127_full_antes_COB_ai58gmkq_24914_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:50 t24prd_20261127_full_antes_COB_aq58gml7_24922_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:51 t24prd_20261127_full_antes_COB_ao58gml4_24920_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:51 t24prd_20261127_full_antes_COB_an58gml2_24919_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 20:51 t24prd_20261127_full_antes_COB_af58gmkm_24911_2_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:04 t24prd_20261127_full_antes_COB_a558gmkd_24901_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:05 t24prd_20261127_full_antes_COB_ah58gmkp_24913_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:05 t24prd_20261127_full_antes_COB_aa58gmkg_24906_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:05 t24prd_20261127_full_antes_COB_aj58gmkr_24915_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:06 t24prd_20261127_full_antes_COB_ag58gmkn_24912_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:06 t24prd_20261127_full_antes_COB_ap58gml6_24921_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:06 t24prd_20261127_full_antes_COB_ak58gmkt_24916_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:06 t24prd_20261127_full_antes_COB_a858gmkf_24904_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:06 t24prd_20261127_full_antes_COB_ab58gmkh_24907_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:06 t24prd_20261127_full_antes_COB_a658gmke_24902_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_ae58gmkk_24910_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_a958gmkf_24905_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_a458gmkd_24900_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_ad58gmkj_24909_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_a758gmke_24903_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_am58gml1_24918_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:07 t24prd_20261127_full_antes_COB_aq58gml7_24922_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:08 t24prd_20261127_full_antes_COB_ac58gmkh_24908_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:08 t24prd_20261127_full_antes_COB_al58gmkv_24917_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:08 t24prd_20261127_full_antes_COB_an58gml2_24919_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:08 t24prd_20261127_full_antes_COB_ai58gmkq_24914_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:08 t24prd_20261127_full_antes_COB_af58gmkm_24911_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:08 t24prd_20261127_full_antes_COB_ao58gml4_24920_3_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:21 t24prd_20261127_full_antes_COB_a558gmkd_24901_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:22 t24prd_20261127_full_antes_COB_aa58gmkg_24906_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:22 t24prd_20261127_full_antes_COB_ah58gmkp_24913_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:23 t24prd_20261127_full_antes_COB_aj58gmkr_24915_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:23 t24prd_20261127_full_antes_COB_ak58gmkt_24916_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:23 t24prd_20261127_full_antes_COB_ap58gml6_24921_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:23 t24prd_20261127_full_antes_COB_a458gmkd_24900_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:23 t24prd_20261127_full_antes_COB_a658gmke_24902_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:24 t24prd_20261127_full_antes_COB_ag58gmkn_24912_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:24 t24prd_20261127_full_antes_COB_ae58gmkk_24910_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:24 t24prd_20261127_full_antes_COB_a858gmkf_24904_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:24 t24prd_20261127_full_antes_COB_ab58gmkh_24907_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:24 t24prd_20261127_full_antes_COB_am58gml1_24918_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_aq58gml7_24922_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_af58gmkm_24911_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_ad58gmkj_24909_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_an58gml2_24919_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_a958gmkf_24905_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_al58gmkv_24917_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_a758gmke_24903_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_ai58gmkq_24914_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:25 t24prd_20261127_full_antes_COB_ac58gmkh_24908_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:26 t24prd_20261127_full_antes_COB_ao58gml4_24920_4_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:38 t24prd_20261127_full_antes_COB_a558gmkd_24901_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:39 t24prd_20261127_full_antes_COB_aa58gmkg_24906_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:39 t24prd_20261127_full_antes_COB_ah58gmkp_24913_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:40 t24prd_20261127_full_antes_COB_aj58gmkr_24915_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:40 t24prd_20261127_full_antes_COB_ak58gmkt_24916_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:40 t24prd_20261127_full_antes_COB_ag58gmkn_24912_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:40 t24prd_20261127_full_antes_COB_a658gmke_24902_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:40 t24prd_20261127_full_antes_COB_a458gmkd_24900_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:40 t24prd_20261127_full_antes_COB_ap58gml6_24921_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:41 t24prd_20261127_full_antes_COB_ab58gmkh_24907_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:41 t24prd_20261127_full_antes_COB_am58gml1_24918_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:41 t24prd_20261127_full_antes_COB_an58gml2_24919_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:41 t24prd_20261127_full_antes_COB_a858gmkf_24904_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_ai58gmkq_24914_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_af58gmkm_24911_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_ae58gmkk_24910_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_aq58gml7_24922_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_ad58gmkj_24909_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_ac58gmkh_24908_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:42 t24prd_20261127_full_antes_COB_a958gmkf_24905_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:43 t24prd_20261127_full_antes_COB_a758gmke_24903_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:43 t24prd_20261127_full_antes_COB_ao58gml4_24920_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:43 t24prd_20261127_full_antes_COB_al58gmkv_24917_5_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:55 t24prd_20261127_full_antes_COB_a558gmkd_24901_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:56 t24prd_20261127_full_antes_COB_ag58gmkn_24912_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:57 t24prd_20261127_full_antes_COB_ah58gmkp_24913_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:57 t24prd_20261127_full_antes_COB_ap58gml6_24921_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:57 t24prd_20261127_full_antes_COB_a658gmke_24902_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:57 t24prd_20261127_full_antes_COB_ak58gmkt_24916_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:57 t24prd_20261127_full_antes_COB_aj58gmkr_24915_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:57 t24prd_20261127_full_antes_COB_aa58gmkg_24906_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:58 t24prd_20261127_full_antes_COB_a458gmkd_24900_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:58 t24prd_20261127_full_antes_COB_an58gml2_24919_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:58 t24prd_20261127_full_antes_COB_a858gmkf_24904_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_ab58gmkh_24907_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_af58gmkm_24911_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_am58gml1_24918_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_ae58gmkk_24910_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_ai58gmkq_24914_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_aq58gml7_24922_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_ad58gmkj_24909_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 21:59 t24prd_20261127_full_antes_COB_ac58gmkh_24908_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:00 t24prd_20261127_full_antes_COB_a958gmkf_24905_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:00 t24prd_20261127_full_antes_COB_al58gmkv_24917_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:00 t24prd_20261127_full_antes_COB_a758gmke_24903_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:01 t24prd_20261127_full_antes_COB_ao58gml4_24920_6_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:15 t24prd_20261127_full_antes_COB_a558gmkd_24901_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:15 t24prd_20261127_full_antes_COB_ap58gml6_24921_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:15 t24prd_20261127_full_antes_COB_ah58gmkp_24913_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:16 t24prd_20261127_full_antes_COB_ag58gmkn_24912_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:17 t24prd_20261127_full_antes_COB_a458gmkd_24900_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:17 t24prd_20261127_full_antes_COB_a658gmke_24902_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:17 t24prd_20261127_full_antes_COB_aj58gmkr_24915_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:17 t24prd_20261127_full_antes_COB_aa58gmkg_24906_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:18 t24prd_20261127_full_antes_COB_ak58gmkt_24916_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:18 t24prd_20261127_full_antes_COB_aq58gml7_24922_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:18 t24prd_20261127_full_antes_COB_a858gmkf_24904_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_ai58gmkq_24914_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_ac58gmkh_24908_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_ae58gmkk_24910_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_ab58gmkh_24907_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_an58gml2_24919_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_am58gml1_24918_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:19 t24prd_20261127_full_antes_COB_ad58gmkj_24909_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:20 t24prd_20261127_full_antes_COB_af58gmkm_24911_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:20 t24prd_20261127_full_antes_COB_a958gmkf_24905_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:20 t24prd_20261127_full_antes_COB_a758gmke_24903_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:21 t24prd_20261127_full_antes_COB_ao58gml4_24920_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:21 t24prd_20261127_full_antes_COB_al58gmkv_24917_7_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:34 t24prd_20261127_full_antes_COB_ap58gml6_24921_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:34 t24prd_20261127_full_antes_COB_a558gmkd_24901_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:35 t24prd_20261127_full_antes_COB_ag58gmkn_24912_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:35 t24prd_20261127_full_antes_COB_ah58gmkp_24913_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:36 t24prd_20261127_full_antes_COB_aj58gmkr_24915_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:36 t24prd_20261127_full_antes_COB_aq58gml7_24922_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:36 t24prd_20261127_full_antes_COB_aa58gmkg_24906_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:37 t24prd_20261127_full_antes_COB_a458gmkd_24900_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:37 t24prd_20261127_full_antes_COB_ak58gmkt_24916_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:37 t24prd_20261127_full_antes_COB_a658gmke_24902_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:37 t24prd_20261127_full_antes_COB_a858gmkf_24904_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:38 t24prd_20261127_full_antes_COB_am58gml1_24918_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:38 t24prd_20261127_full_antes_COB_ai58gmkq_24914_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:38 t24prd_20261127_full_antes_COB_ab58gmkh_24907_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:39 t24prd_20261127_full_antes_COB_af58gmkm_24911_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:39 t24prd_20261127_full_antes_COB_ac58gmkh_24908_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:39 t24prd_20261127_full_antes_COB_ae58gmkk_24910_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:39 t24prd_20261127_full_antes_COB_ao58gml4_24920_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:39 t24prd_20261127_full_antes_COB_ad58gmkj_24909_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:39 t24prd_20261127_full_antes_COB_a758gmke_24903_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:40 t24prd_20261127_full_antes_COB_an58gml2_24919_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:40 t24prd_20261127_full_antes_COB_al58gmkv_24917_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:40 t24prd_20261127_full_antes_COB_a958gmkf_24905_8_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:53 t24prd_20261127_full_antes_COB_a558gmkd_24901_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:54 t24prd_20261127_full_antes_COB_ag58gmkn_24912_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:54 t24prd_20261127_full_antes_COB_ap58gml6_24921_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:54 t24prd_20261127_full_antes_COB_ah58gmkp_24913_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:55 t24prd_20261127_full_antes_COB_aj58gmkr_24915_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:55 t24prd_20261127_full_antes_COB_aq58gml7_24922_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:56 t24prd_20261127_full_antes_COB_ak58gmkt_24916_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:56 t24prd_20261127_full_antes_COB_a458gmkd_24900_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:56 t24prd_20261127_full_antes_COB_a658gmke_24902_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:56 t24prd_20261127_full_antes_COB_aa58gmkg_24906_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:57 t24prd_20261127_full_antes_COB_a858gmkf_24904_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:57 t24prd_20261127_full_antes_COB_am58gml1_24918_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:57 t24prd_20261127_full_antes_COB_ai58gmkq_24914_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:58 t24prd_20261127_full_antes_COB_af58gmkm_24911_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:58 t24prd_20261127_full_antes_COB_ab58gmkh_24907_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:58 t24prd_20261127_full_antes_COB_ac58gmkh_24908_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:58 t24prd_20261127_full_antes_COB_ae58gmkk_24910_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:59 t24prd_20261127_full_antes_COB_ao58gml4_24920_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:59 t24prd_20261127_full_antes_COB_an58gml2_24919_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 22:59 t24prd_20261127_full_antes_COB_ad58gmkj_24909_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:00 t24prd_20261127_full_antes_COB_a758gmke_24903_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:00 t24prd_20261127_full_antes_COB_a958gmkf_24905_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:01 t24prd_20261127_full_antes_COB_al58gmkv_24917_9_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:16 t24prd_20261127_full_antes_COB_ag58gmkn_24912_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:17 t24prd_20261127_full_antes_COB_a558gmkd_24901_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:19 t24prd_20261127_full_antes_COB_ah58gmkp_24913_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:20 t24prd_20261127_full_antes_COB_aj58gmkr_24915_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:21 t24prd_20261127_full_antes_COB_ak58gmkt_24916_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:22 t24prd_20261127_full_antes_COB_ap58gml6_24921_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:24 t24prd_20261127_full_antes_COB_a458gmkd_24900_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:24 t24prd_20261127_full_antes_COB_am58gml1_24918_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:25 t24prd_20261127_full_antes_COB_ai58gmkq_24914_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:25 t24prd_20261127_full_antes_COB_a658gmke_24902_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:25 t24prd_20261127_full_antes_COB_aq58gml7_24922_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:25 t24prd_20261127_full_antes_COB_a858gmkf_24904_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:26 t24prd_20261127_full_antes_COB_aa58gmkg_24906_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:26 t24prd_20261127_full_antes_COB_af58gmkm_24911_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:26 t24prd_20261127_full_antes_COB_ab58gmkh_24907_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:26 t24prd_20261127_full_antes_COB_ac58gmkh_24908_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:26 t24prd_20261127_full_antes_COB_ae58gmkk_24910_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:28 t24prd_20261127_full_antes_COB_a958gmkf_24905_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:29 t24prd_20261127_full_antes_COB_an58gml2_24919_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:29 t24prd_20261127_full_antes_COB_a758gmke_24903_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:29 t24prd_20261127_full_antes_COB_ao58gml4_24920_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:29 t24prd_20261127_full_antes_COB_ad58gmkj_24909_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:30 t24prd_20261127_full_antes_COB_al58gmkv_24917_10_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:42 t24prd_20261127_full_antes_COB_ag58gmkn_24912_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:45 t24prd_20261127_full_antes_COB_ak58gmkt_24916_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:45 t24prd_20261127_full_antes_COB_aj58gmkr_24915_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:46 t24prd_20261127_full_antes_COB_a558gmkd_24901_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:47 t24prd_20261127_full_antes_COB_ap58gml6_24921_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:47 t24prd_20261127_full_antes_COB_ah58gmkp_24913_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:49 t24prd_20261127_full_antes_COB_a458gmkd_24900_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:50 t24prd_20261127_full_antes_COB_a658gmke_24902_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:50 t24prd_20261127_full_antes_COB_aa58gmkg_24906_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:50 t24prd_20261127_full_antes_COB_am58gml1_24918_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:50 t24prd_20261127_full_antes_COB_a858gmkf_24904_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:51 t24prd_20261127_full_antes_COB_ai58gmkq_24914_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:51 t24prd_20261127_full_antes_COB_aq58gml7_24922_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:51 t24prd_20261127_full_antes_COB_ae58gmkk_24910_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:52 t24prd_20261127_full_antes_COB_ac58gmkh_24908_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:52 t24prd_20261127_full_antes_COB_ab58gmkh_24907_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:52 t24prd_20261127_full_antes_COB_a958gmkf_24905_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:53 t24prd_20261127_full_antes_COB_af58gmkm_24911_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:53 t24prd_20261127_full_antes_COB_ad58gmkj_24909_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:54 t24prd_20261127_full_antes_COB_ao58gml4_24920_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:54 t24prd_20261127_full_antes_COB_a758gmke_24903_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:55 t24prd_20261127_full_antes_COB_al58gmkv_24917_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 27 23:55 t24prd_20261127_full_antes_COB_an58gml2_24919_11_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:05 t24prd_20261127_full_antes_COB_ag58gmkn_24912_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:07 t24prd_20261127_full_antes_COB_aj58gmkr_24915_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:07 t24prd_20261127_full_antes_COB_a558gmkd_24901_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:08 t24prd_20261127_full_antes_COB_ah58gmkp_24913_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:08 t24prd_20261127_full_antes_COB_ak58gmkt_24916_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:09 t24prd_20261127_full_antes_COB_ap58gml6_24921_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:10 t24prd_20261127_full_antes_COB_a658gmke_24902_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:11 t24prd_20261127_full_antes_COB_aq58gml7_24922_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:12 t24prd_20261127_full_antes_COB_ab58gmkh_24907_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:12 t24prd_20261127_full_antes_COB_am58gml1_24918_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:13 t24prd_20261127_full_antes_COB_aa58gmkg_24906_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:13 t24prd_20261127_full_antes_COB_ac58gmkh_24908_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:13 t24prd_20261127_full_antes_COB_a858gmkf_24904_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:13 t24prd_20261127_full_antes_COB_a458gmkd_24900_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:13 t24prd_20261127_full_antes_COB_ae58gmkk_24910_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:14 t24prd_20261127_full_antes_COB_a958gmkf_24905_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:14 t24prd_20261127_full_antes_COB_ad58gmkj_24909_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:14 t24prd_20261127_full_antes_COB_ai58gmkq_24914_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:15 t24prd_20261127_full_antes_COB_a758gmke_24903_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:16 t24prd_20261127_full_antes_COB_al58gmkv_24917_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:17 t24prd_20261127_full_antes_COB_an58gml2_24919_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:18 t24prd_20261127_full_antes_COB_af58gmkm_24911_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:19 t24prd_20261127_full_antes_COB_ao58gml4_24920_12_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:29 t24prd_20261127_full_antes_COB_ag58gmkn_24912_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:29 t24prd_20261127_full_antes_COB_aj58gmkr_24915_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:29 t24prd_20261127_full_antes_COB_ah58gmkp_24913_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:30 t24prd_20261127_full_antes_COB_ap58gml6_24921_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:30 t24prd_20261127_full_antes_COB_ak58gmkt_24916_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:30 t24prd_20261127_full_antes_COB_a558gmkd_24901_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:33 t24prd_20261127_full_antes_COB_a658gmke_24902_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:33 t24prd_20261127_full_antes_COB_aq58gml7_24922_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:34 t24prd_20261127_full_antes_COB_aa58gmkg_24906_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:35 t24prd_20261127_full_antes_COB_a858gmkf_24904_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:36 t24prd_20261127_full_antes_COB_am58gml1_24918_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:36 t24prd_20261127_full_antes_COB_ab58gmkh_24907_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:36 t24prd_20261127_full_antes_COB_ac58gmkh_24908_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:37 t24prd_20261127_full_antes_COB_a758gmke_24903_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:37 t24prd_20261127_full_antes_COB_a458gmkd_24900_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:37 t24prd_20261127_full_antes_COB_ad58gmkj_24909_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:37 t24prd_20261127_full_antes_COB_ae58gmkk_24910_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:38 t24prd_20261127_full_antes_COB_a958gmkf_24905_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:38 t24prd_20261127_full_antes_COB_ai58gmkq_24914_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:39 t24prd_20261127_full_antes_COB_al58gmkv_24917_13_1
+-rw-r-----. 1 oracle oracle 877M Nov 28 00:39 t24prd_20261127_full_antes_COB_ah58gmkp_24913_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:40 t24prd_20261127_full_antes_COB_an58gml2_24919_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:41 t24prd_20261127_full_antes_COB_af58gmkm_24911_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:44 t24prd_20261127_full_antes_COB_ao58gml4_24920_13_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:51 t24prd_20261127_full_antes_COB_ap58gml6_24921_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:51 t24prd_20261127_full_antes_COB_aj58gmkr_24915_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:52 t24prd_20261127_full_antes_COB_ak58gmkt_24916_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:52 t24prd_20261127_full_antes_COB_ag58gmkn_24912_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:53 t24prd_20261127_full_antes_COB_a558gmkd_24901_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:56 t24prd_20261127_full_antes_COB_a858gmkf_24904_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:56 t24prd_20261127_full_antes_COB_aq58gml7_24922_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:56 t24prd_20261127_full_antes_COB_a658gmke_24902_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:57 t24prd_20261127_full_antes_COB_ab58gmkh_24907_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:57 t24prd_20261127_full_antes_COB_aa58gmkg_24906_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:59 t24prd_20261127_full_antes_COB_am58gml1_24918_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:59 t24prd_20261127_full_antes_COB_a758gmke_24903_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 00:59 t24prd_20261127_full_antes_COB_ac58gmkh_24908_14_1
+-rw-r-----. 1 oracle oracle 1.8G Nov 28 00:59 t24prd_20261127_full_antes_COB_ai58gmkq_24914_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:00 t24prd_20261127_full_antes_COB_a958gmkf_24905_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:00 t24prd_20261127_full_antes_COB_ad58gmkj_24909_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:01 t24prd_20261127_full_antes_COB_ae58gmkk_24910_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:01 t24prd_20261127_full_antes_COB_al58gmkv_24917_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:01 t24prd_20261127_full_antes_COB_af58gmkm_24911_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:02 t24prd_20261127_full_antes_COB_a458gmkd_24900_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:03 t24prd_20261127_full_antes_COB_an58gml2_24919_14_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:08 t24prd_20261127_full_antes_COB_ao58gml4_24920_14_1
+-rw-r-----. 1 oracle oracle 1.7G Nov 28 01:10 t24prd_20261127_full_antes_COB_ap58gml6_24921_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:14 t24prd_20261127_full_antes_COB_aj58gmkr_24915_15_1
+-rw-r-----. 1 oracle oracle 632M Nov 28 01:14 t24prd_20261127_full_antes_COB_ao58gml4_24920_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:14 t24prd_20261127_full_antes_COB_ak58gmkt_24916_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:15 t24prd_20261127_full_antes_COB_ag58gmkn_24912_15_1
+-rw-r-----. 1 oracle oracle 1.7G Nov 28 01:15 t24prd_20261127_full_antes_COB_aq58gml7_24922_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:18 t24prd_20261127_full_antes_COB_a558gmkd_24901_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:18 t24prd_20261127_full_antes_COB_a858gmkf_24904_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:19 t24prd_20261127_full_antes_COB_a958gmkf_24905_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:20 t24prd_20261127_full_antes_COB_aa58gmkg_24906_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:20 t24prd_20261127_full_antes_COB_a658gmke_24902_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:20 t24prd_20261127_full_antes_COB_ad58gmkj_24909_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:20 t24prd_20261127_full_antes_COB_a758gmke_24903_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:20 t24prd_20261127_full_antes_COB_ab58gmkh_24907_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:21 t24prd_20261127_full_antes_COB_ac58gmkh_24908_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:21 t24prd_20261127_full_antes_COB_am58gml1_24918_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:22 t24prd_20261127_full_antes_COB_ae58gmkk_24910_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:22 t24prd_20261127_full_antes_COB_al58gmkv_24917_15_1
+-rw-r-----. 1 oracle oracle 230M Nov 28 01:23 t24prd_20261127_full_antes_COB_am58gml1_24918_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:23 t24prd_20261127_full_antes_COB_af58gmkm_24911_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:24 t24prd_20261127_full_antes_COB_a458gmkd_24900_15_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:24 t24prd_20261127_full_antes_COB_an58gml2_24919_15_1
+-rw-r-----. 1 oracle oracle 320M Nov 28 01:26 t24prd_20261127_full_antes_COB_an58gml2_24919_16_1
+-rw-r-----. 1 oracle oracle 796M Nov 28 01:29 t24prd_20261127_full_antes_COB_af58gmkm_24911_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:32 t24prd_20261127_full_antes_COB_aj58gmkr_24915_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:32 t24prd_20261127_full_antes_COB_ag58gmkn_24912_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:33 t24prd_20261127_full_antes_COB_ak58gmkt_24916_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:33 t24prd_20261127_full_antes_COB_a858gmkf_24904_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:34 t24prd_20261127_full_antes_COB_a558gmkd_24901_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:35 t24prd_20261127_full_antes_COB_a758gmke_24903_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:35 t24prd_20261127_full_antes_COB_ac58gmkh_24908_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:35 t24prd_20261127_full_antes_COB_a958gmkf_24905_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:35 t24prd_20261127_full_antes_COB_a658gmke_24902_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:36 t24prd_20261127_full_antes_COB_ad58gmkj_24909_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:36 t24prd_20261127_full_antes_COB_ab58gmkh_24907_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:36 t24prd_20261127_full_antes_COB_aa58gmkg_24906_16_1
+-rw-r-----. 1 oracle oracle 765M Nov 28 01:37 t24prd_20261127_full_antes_COB_aj58gmkr_24915_17_1
+-rw-r-----. 1 oracle oracle 602M Nov 28 01:37 t24prd_20261127_full_antes_COB_ak58gmkt_24916_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:37 t24prd_20261127_full_antes_COB_al58gmkv_24917_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:37 t24prd_20261127_full_antes_COB_ae58gmkk_24910_16_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:38 t24prd_20261127_full_antes_COB_a458gmkd_24900_16_1
+-rw-r-----. 1 oracle oracle 1.2G Nov 28 01:39 t24prd_20261127_full_antes_COB_ag58gmkn_24912_17_1
+-rw-r-----. 1 oracle oracle 577M Nov 28 01:40 t24prd_20261127_full_antes_COB_al58gmkv_24917_17_1
+-rw-r-----. 1 oracle oracle 986M Nov 28 01:41 t24prd_20261127_full_antes_COB_ad58gmkj_24909_17_1
+-rw-r-----. 1 oracle oracle 1.2G Nov 28 01:42 t24prd_20261127_full_antes_COB_ac58gmkh_24908_17_1
+-rw-r-----. 1 oracle oracle 766M Nov 28 01:42 t24prd_20261127_full_antes_COB_a458gmkd_24900_17_1
+-rw-r-----. 1 oracle oracle 993M Nov 28 01:43 t24prd_20261127_full_antes_COB_ae58gmkk_24910_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:44 t24prd_20261127_full_antes_COB_a558gmkd_24901_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:44 t24prd_20261127_full_antes_COB_a858gmkf_24904_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:45 t24prd_20261127_full_antes_COB_a658gmke_24902_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:45 t24prd_20261127_full_antes_COB_a758gmke_24903_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:45 t24prd_20261127_full_antes_COB_a958gmkf_24905_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:46 t24prd_20261127_full_antes_COB_ab58gmkh_24907_17_1
+-rw-r-----. 1 oracle oracle 2.0G Nov 28 01:46 t24prd_20261127_full_antes_COB_aa58gmkg_24906_17_1
+-rw-r-----. 1 oracle oracle 677M Nov 28 01:48 t24prd_20261127_full_antes_COB_a958gmkf_24905_18_1
+-rw-r-----. 1 oracle oracle 1.1G Nov 28 01:48 t24prd_20261127_full_antes_COB_a558gmkd_24901_18_1
+-rw-r-----. 1 oracle oracle 1.2G Nov 28 01:48 t24prd_20261127_full_antes_COB_a858gmkf_24904_18_1
+-rw-r-----. 1 oracle oracle 1.1G Nov 28 01:49 t24prd_20261127_full_antes_COB_aa58gmkg_24906_18_1
+-rw-r-----. 1 oracle oracle 1.4G Nov 28 01:49 t24prd_20261127_full_antes_COB_a758gmke_24903_18_1
+-rw-r-----. 1 oracle oracle 1.7G Nov 28 01:49 t24prd_20261127_full_antes_COB_a658gmke_24902_18_1
+-rw-r-----. 1 oracle oracle 1.7G Nov 28 01:50 t24prd_20261127_full_antes_COB_ab58gmkh_24907_18_1
+-rw-r-----. 1 oracle oracle 112K Nov 28 01:50 t24prd_20261127_spf_antes_COB_3364865771_24923
+-rw-r-----. 1 oracle oracle  48M Nov 28 01:50 t24prd_20261127_ctf_antes_COB_3364865771_24924
+drwxr-xr-x. 2 oracle oracle  28K Nov 28 01:50 .
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$ cd
+[oracle@ip-10-166-132-86 ~]$ cd /FRA/
+[oracle@ip-10-166-132-86 FRA]$ cd 20261127/
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$
+[oracle@ip-10-166-132-86 20261127]$ cd full/
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$ pwd
+/FRA/20261127/full
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$ ps -ef | grep pmon
+oracle   1165849  938493  0 16:04 pts/2    00:00:00 grep --color=auto pmon
+oracle   1477829       1  0 Nov23 ?        00:00:18 ora_pmon_T24dev1
+oracle   2898130       1  0 Nov26 ?        00:00:11 ora_pmon_T24dev2
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$
+[oracle@ip-10-166-132-86 full]$ cd
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ . oraenv
+ORACLE_SID = [oracle] ? T24dev2
+The Oracle base has been changed from /u01/app/oracle/ to /u01/app/oracle
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Mon Nov 30 16:06:48 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: T24RDBMS (DBID=3364865771)
+
+RMAN>
+
+RMAN>
+
+RMAN>
+
+RMAN> CATALOG START WITH '/FRA/20261127/full/' NOPROMPT;
+
+using target database control file instead of recovery catalog
+searching for all files that match the pattern /FRA/20261127/full/
+
+List of Files Unknown to the Database
+=====================================
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_spf_antes_COB_3364865771_24923
+File Name: /FRA/20261127/full/t24prd_20261127_ctf_antes_COB_3364865771_24924
+cataloging files...
+cataloging done
+
+List of Cataloged Files
+=======================
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_1_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_2_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_3_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_4_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_5_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_6_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_7_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_8_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_9_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_10_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_11_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_12_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ai58gmkq_24914_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ah58gmkp_24913_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_13_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aq58gml7_24922_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_af58gmkm_24911_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_14_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ap58gml6_24921_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ao58gml4_24920_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_al58gmkv_24917_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_am58gml1_24918_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_15_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_an58gml2_24919_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ak58gmkt_24916_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a558gmkd_24901_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ac58gmkh_24908_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ad58gmkj_24909_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aj58gmkr_24915_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ae58gmkk_24910_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a458gmkd_24900_16_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ag58gmkn_24912_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a858gmkf_24904_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a658gmke_24902_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a758gmke_24903_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_ab58gmkh_24907_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_aa58gmkg_24906_17_1
+File Name: /FRA/20261127/full/t24prd_20261127_full_antes_COB_a958gmkf_24905_18_1
+File Name: /FRA/20261127/full/t24prd_20261127_spf_antes_COB_3364865771_24923
+File Name: /FRA/20261127/full/t24prd_20261127_ctf_antes_COB_3364865771_24924
+RMAN-08591: warning: invalid archived log deletion policy
+
+RMAN> CATALOG START WITH '/FRA/20261127/arch/' NOPROMPT;
+
+searching for all files that match the pattern /FRA/20261127/arch/
+
+List of Files Unknown to the Database
+=====================================
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_7_1
+cataloging files...
+cataloging done
+
+List of Cataloged Files
+=======================
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_1_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_2_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_3_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b258habo_24930_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bi58haco_24946_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bg58hack_24944_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bh58hacm_24945_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_4_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bf58haci_24943_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b058habm_24928_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b958hac6_24937_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bd58hace_24941_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_at58habj_24925_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b758hac2_24935_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b658hac0_24934_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_au58habk_24926_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_av58habl_24927_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bb58haca_24939_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b358habq_24931_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b158habn_24929_5_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_be58hacg_24942_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_ba58hac8_24938_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b458habs_24932_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b558habu_24933_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_6_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_b858hac4_24936_7_1
+File Name: /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bc58hacc_24940_7_1
+RMAN-08591: warning: invalid archived log deletion policy
+
+RMAN>
