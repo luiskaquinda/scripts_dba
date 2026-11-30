@@ -1,0 +1,29 @@
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Nov 30 17:20:00 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL>
+SQL>
+SQL> select round(sum(sz)/1024/1024/1024) gb, count(*) ficheiros
+from (select file#, max(datafile_blocks*block_size) sz from v$backup_datafile group by file#);  2
+
+        GB  FICHEIROS
+---------- ----------
+      5229        178
+
+SQL>
+SQL>
+SQL>
