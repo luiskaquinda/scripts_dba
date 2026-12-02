@@ -99,3 +99,18 @@ RMAN> select count(*) from v$logfile;
         14
 
 RMAN>
+
+RMAN>
+
+RMAN> set heading off pagesize 0 linesize 300 trimspool on feedback off echo off
+
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-00558: error encountered while parsing input commands
+RMAN-01009: syntax error: found "identifier": expecting one of: "archivelog, autobackup, auxiliary, auxname, backup, catalog, command, compression, controlfile, database, dbid, decryption, default, echo, encryption, high, incarnation, incremental, long, maxcorrupt, maxseq, newname, nocfau, numwidth, passphrase, preplugin, restore, snapshot, to restore point, until restore point, until, "
+RMAN-01008: the bad identifier was: heading
+RMAN-01007: at line 1 column 5 file: standard input
+
+RMAN>
+
