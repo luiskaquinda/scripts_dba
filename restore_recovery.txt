@@ -1,0 +1,101 @@
+Recovery Manager complete.
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ mkdir -p /FRA/arch_restore_t24dev1
+[oracle@ip-10-166-132-86 ~]$ rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Wed Dec 2 20:59:44 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: T24RDBMS (DBID=3364865771, not open)
+
+RMAN>
+
+RMAN>
+
+RMAN> RUN {
+  ALLOCATE CHANNEL c1 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c2 DEVICE TYPE DISK;
+  SET ARCHIVELOG DESTINATION TO '/FRA/arch_restore_t24dev1';
+  RECOVER DATABASE UNTIL AVAILABLE REDO;
+}2> 3> 4> 5> 6>
+
+using target database control file instead of recovery catalog
+allocated channel: c1
+channel c1: SID=305 device type=DISK
+
+allocated channel: c2
+channel c2: SID=243 device type=DISK
+
+executing command: SET ARCHIVELOG DESTINATION
+
+Starting recover at 02-DEC-26
+
+starting media recovery
+
+channel c1: starting archived log restore to user-specified destination
+archived log destination=/FRA/arch_restore_t24dev1
+channel c1: restoring archived log
+archived log thread=2 sequence=56070
+channel c1: restoring archived log
+archived log thread=1 sequence=50343
+channel c1: reading from backup piece /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_1_1
+channel c1: piece handle=/FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_1_1 tag=T24PRD_20261127_ARC
+channel c1: restored backup piece 1
+channel c1: reading from backup piece /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_2_1
+channel c1: piece handle=/FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_2_1 tag=T24PRD_20261127_ARC
+channel c1: restored backup piece 2
+channel c1: reading from backup piece /FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_3_1
+channel c1: piece handle=/FRA/20261127/arch/t24prd_20261127_arc_antes_COB_bj58hacq_24947_3_1 tag=T24PRD_20261127_ARC
+channel c1: restored backup piece 3
+channel c1: restore complete, elapsed time: 00:07:35
+archived log file name=/FRA/arch_restore_t24dev1/2_56070_1199631580.dbf thread=2 sequence=56070
+archived log file name=/FRA/arch_restore_t24dev1/1_50343_1199631580.dbf thread=1 sequence=50343
+warning: attempt media recovery until thread 2, sequence 56071
+Finished recover at 02-DEC-26
+released channel: c1
+released channel: c2
+
+RMAN>
+
+RMAN>
+
+RMAN> select count(*) from v$datafile_header where fuzzy='YES';
+
+  COUNT(*)
+----------
+         0
+
+RMAN> select count(*) from v$datafile where name not like '/T24DEV2/%';
+
+  COUNT(*)
+----------
+       177
+
+RMAN> select count(*) from v$datafile;
+
+  COUNT(*)
+----------
+       177
+
+RMAN> select count(*) from v$datafile where name not like '/T24DEV2/%';
+
+  COUNT(*)
+----------
+       177
+
+RMAN> select count(*) from v$datafile;
+
+  COUNT(*)
+----------
+       177
+
+RMAN> select count(*) from v$logfile;
+
+  COUNT(*)
+----------
+        14
+
+RMAN>
