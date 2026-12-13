@@ -1,0 +1,208 @@
+RMAN> LIST BACKUP SUMMARY;
+
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+1876    B  F  A DISK        10-DEC-26       1       1       NO         T24PRD_20261209_SPF
+2193    B  F  A DISK        10-DEC-26       14      1       YES        T24PRD_20261209_FULL
+2220    B  F  A DISK        10-DEC-26       15      1       YES        T24PRD_20261209_FULL
+2226    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2228    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2229    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2230    B  F  A DISK        10-DEC-26       15      1       YES        T24PRD_20261209_FULL
+2236    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2240    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2243    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2244    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2245    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2251    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2253    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2255    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2258    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2259    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2261    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2262    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2263    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2265    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2266    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2267    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2268    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2269    B  F  A DISK        10-DEC-26       1       1       NO         T24PRD_20261209_CONTROL
+2441    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2457    B  A  A DISK        13-DEC-26       9       1       YES        T24PRD_20261209_ARC
+2461    B  A  A DISK        13-DEC-26       8       1       YES        T24PRD_20261209_ARC
+2465    B  A  A DISK        13-DEC-26       8       1       YES        T24PRD_20261209_ARC
+2478    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2479    B  A  A DISK        13-DEC-26       9       1       YES        T24PRD_20261209_ARC
+2481    B  A  A DISK        13-DEC-26       9       1       YES        T24PRD_20261209_ARC
+2482    B  A  A DISK        13-DEC-26       9       1       YES        T24PRD_20261209_ARC
+2486    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2488    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2489    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2490    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2491    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2493    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2494    B  A  A DISK        13-DEC-26       9       1       YES        T24PRD_20261209_ARC
+2495    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2496    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2497    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2498    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2499    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2500    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2501    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2503    B  A  A DISK        13-DEC-26       10      1       YES        T24PRD_20261209_ARC
+2504    B  A  A DISK        13-DEC-26       11      1       YES        T24PRD_20261209_ARC
+2505    B  A  A DISK        13-DEC-26       4       1       YES        T24PRD_20261209_ARC
+
+RMAN> RESTORE DATABASE FROM TAG 'T24PRD_20261209_FULL' PREVIEW SUMMARY;
+
+Starting restore at 13-DEC-26
+using channel ORA_DISK_1
+using channel ORA_DISK_2
+using channel ORA_DISK_3
+using channel ORA_DISK_4
+using channel ORA_DISK_5
+using channel ORA_DISK_6
+using channel ORA_DISK_7
+using channel ORA_DISK_8
+using channel ORA_DISK_9
+using channel ORA_DISK_10
+using channel ORA_DISK_11
+using channel ORA_DISK_12
+using channel ORA_DISK_13
+using channel ORA_DISK_14
+using channel ORA_DISK_15
+using channel ORA_DISK_16
+using channel ORA_DISK_17
+using channel ORA_DISK_18
+using channel ORA_DISK_19
+using channel ORA_DISK_20
+using channel ORA_DISK_21
+using channel ORA_DISK_22
+using channel ORA_DISK_23
+using channel ORA_DISK_24
+
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+2226    B  F  A DISK        09-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2258    B  F  A DISK        09-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2245    B  F  A DISK        09-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2265    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2193    B  F  A DISK        09-DEC-26       14      1       YES        T24PRD_20261209_FULL
+2228    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2255    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2251    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2244    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2266    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2268    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2261    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2263    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2267    B  F  A DISK        10-DEC-26       19      1       YES        T24PRD_20261209_FULL
+2262    B  F  A DISK        10-DEC-26       18      1       YES        T24PRD_20261209_FULL
+2253    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2259    B  F  A DISK        10-DEC-26       17      1       YES        T24PRD_20261209_FULL
+2229    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2243    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2230    B  F  A DISK        10-DEC-26       15      1       YES        T24PRD_20261209_FULL
+2236    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2240    B  F  A DISK        10-DEC-26       16      1       YES        T24PRD_20261209_FULL
+2220    B  F  A DISK        10-DEC-26       15      1       YES        T24PRD_20261209_FULL
+
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+2505    B  A  A DISK        13-DEC-26       4       1       YES        T24PRD_20261209_ARC
+recovery will be done up to SCN 637432293962
+Media recovery start SCN is 637432293962
+Recovery must be done beyond SCN 637432293962 to clear datafile fuzziness
+Finished restore at 13-DEC-26
+
+RMAN> quit
+
+
+Recovery Manager complete.
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ echo $ORACLE_SID
+T24dev1
+[oracle@ip-10-166-132-86 ~]$ cat /home/oracle/restore_T24dev1_novo.rman
+
+RUN {
+  ALLOCATE CHANNEL c1 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c2 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c3 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c4 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c5 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c6 DEVICE TYPE DISK;
+
+  SET NEWNAME FOR DATABASE TO '/T24DEV1/DATAFILE/%b';
+
+  RESTORE DATABASE FROM TAG 'T24PRD_20261209_FULL';
+
+  SWITCH DATAFILE ALL;
+  SWITCH TEMPFILE ALL;
+}
+
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ nohup rman target / cmdfile=/home/oracle/restore_T24dev1_novo.rman log=/home/oracle/restore_T24dev1_new_20261209.log &
+[1] 628822
+[oracle@ip-10-166-132-86 ~]$ nohup: ignoring input and appending output to 'nohup.out'
+[oracle@ip-10-166-132-86 ~]$ rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Sun Dec 13 22:25:18 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: T24RDBMS (DBID=3364865771, not open)
+
+RMAN>
+
+RMAN>
+
+RMAN> RUN {
+  ALLOCATE CHANNEL c1 DEVICE TYPE DISK;
+  ALLOCATE CHANNEL c2 DEVICE TYPE DISK;
+  SET ARCHIVELOG DESTINATION TO '/FRA/arch_restore_t24dev1';
+  RECOVER DATABASE UNTIL AVAILABLE REDO;
+}2> 3> 4> 5> 6>
+
+using target database control file instead of recovery catalog
+allocated channel: c1
+channel c1: SID=302 device type=DISK
+
+allocated channel: c2
+channel c2: SID=243 device type=DISK
+
+executing command: SET ARCHIVELOG DESTINATION
+
+Starting recover at 13-DEC-26
+
+starting media recovery
+media recovery failed
+released channel: c1
+released channel: c2
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-03002: failure of recover command at 12/13/2026 22:28:18
+ORA-00283: recovery session canceled due to errors
+RMAN-11003: failure during parse/execution of SQL statement: alter database recover
+ if needed standby start until cancel
+ORA-00283: recovery session canceled due to errors
+ORA-38760: This database instance failed to turn on flashback database
+
+RMAN>
+
+RMAN>
+
+RMAN>
