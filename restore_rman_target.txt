@@ -206,3 +206,158 @@ RMAN>
 RMAN>
 
 RMAN>
+
+
+-- Adiciona
+
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Sun Dec 13 23:06:38 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL>
+SQL> select instance_name, status from v$instance;
+
+INSTANCE_NAME    STATUS
+---------------- ------------
+T24dev1          MOUNTED
+
+SQL> select flashback_on from v$database;
+
+FLASHBACK_ON
+------------------
+YES
+
+SQL> show parameter db_recovery_file_dest
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+db_recovery_file_dest                string      /T24DEV1/FRA
+db_recovery_file_dest_size           big integer 300G
+SQL>
+SQL>
+SQL> ALTER DATABASE FLASHBACK OFF;
+
+Database altered.
+
+SQL> select flashback_on from v$database;
+
+FLASHBACK_ON
+------------------
+NO
+
+SQL>
+SQL>
+SQL> quit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Sun Dec 13 23:09:08 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: T24RDBMS (DBID=3364865771, not open)
+
+RMAN> RUN {
+  SET ARCHIVELOG DESTINATION TO '/FRA/arch_restore_t24dev1';
+  RECOVER DATABASE UNTIL AVAILABLE REDO;
+}2> 3> 4>
+
+executing command: SET ARCHIVELOG DESTINATION
+using target database control file instead of recovery catalog
+
+Starting recover at 13-DEC-26
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=302 device type=DISK
+allocated channel: ORA_DISK_2
+channel ORA_DISK_2: SID=243 device type=DISK
+allocated channel: ORA_DISK_3
+channel ORA_DISK_3: SID=361 device type=DISK
+allocated channel: ORA_DISK_4
+channel ORA_DISK_4: SID=303 device type=DISK
+allocated channel: ORA_DISK_5
+channel ORA_DISK_5: SID=359 device type=DISK
+allocated channel: ORA_DISK_6
+channel ORA_DISK_6: SID=418 device type=DISK
+allocated channel: ORA_DISK_7
+channel ORA_DISK_7: SID=7 device type=DISK
+allocated channel: ORA_DISK_8
+channel ORA_DISK_8: SID=66 device type=DISK
+allocated channel: ORA_DISK_9
+channel ORA_DISK_9: SID=127 device type=DISK
+allocated channel: ORA_DISK_10
+channel ORA_DISK_10: SID=183 device type=DISK
+allocated channel: ORA_DISK_11
+channel ORA_DISK_11: SID=245 device type=DISK
+allocated channel: ORA_DISK_12
+channel ORA_DISK_12: SID=299 device type=DISK
+allocated channel: ORA_DISK_13
+channel ORA_DISK_13: SID=362 device type=DISK
+allocated channel: ORA_DISK_14
+channel ORA_DISK_14: SID=419 device type=DISK
+allocated channel: ORA_DISK_15
+channel ORA_DISK_15: SID=8 device type=DISK
+allocated channel: ORA_DISK_16
+channel ORA_DISK_16: SID=65 device type=DISK
+allocated channel: ORA_DISK_17
+channel ORA_DISK_17: SID=125 device type=DISK
+allocated channel: ORA_DISK_18
+channel ORA_DISK_18: SID=187 device type=DISK
+allocated channel: ORA_DISK_19
+channel ORA_DISK_19: SID=242 device type=DISK
+allocated channel: ORA_DISK_20
+channel ORA_DISK_20: SID=300 device type=DISK
+allocated channel: ORA_DISK_21
+channel ORA_DISK_21: SID=360 device type=DISK
+allocated channel: ORA_DISK_22
+channel ORA_DISK_22: SID=420 device type=DISK
+allocated channel: ORA_DISK_23
+channel ORA_DISK_23: SID=10 device type=DISK
+allocated channel: ORA_DISK_24
+channel ORA_DISK_24: SID=67 device type=DISK
+
+starting media recovery
+
+channel ORA_DISK_1: starting archived log restore to user-specified destination
+archived log destination=/FRA/arch_restore_t24dev1
+channel ORA_DISK_1: restoring archived log
+archived log thread=2 sequence=56940
+channel ORA_DISK_1: restoring archived log
+archived log thread=1 sequence=51184
+channel ORA_DISK_1: reading from backup piece /FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_1_1
+channel ORA_DISK_1: piece handle=/FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_1_1 tag=T24PRD_20261209_ARC
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: reading from backup piece /FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_2_1
+channel ORA_DISK_1: piece handle=/FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_2_1 tag=T24PRD_20261209_ARC
+channel ORA_DISK_1: restored backup piece 2
+channel ORA_DISK_1: reading from backup piece /FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_3_1
+channel ORA_DISK_1: piece handle=/FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_3_1 tag=T24PRD_20261209_ARC
+channel ORA_DISK_1: restored backup piece 3
+channel ORA_DISK_1: reading from backup piece /FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_4_1
+channel ORA_DISK_1: piece handle=/FRA/20261209/arch/t24prd_20261209_arc_antes_COB_8e59k24o_2318_4_1 tag=T24PRD_20261209_ARC
+channel ORA_DISK_1: restored backup piece 4
+channel ORA_DISK_1: restore complete, elapsed time: 00:10:30
+archived log file name=/FRA/arch_restore_t24dev1/1_51184_1199631580.dbf thread=1 sequence=51184
+archived log file name=/FRA/arch_restore_t24dev1/2_56940_1199631580.dbf thread=2 sequence=56940
+warning: attempt media recovery until thread 1, sequence 51185
+Finished recover at 13-DEC-26
+
+RMAN>
+
+RMAN>
+
+RMAN>
+
