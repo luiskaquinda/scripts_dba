@@ -1,0 +1,235 @@
+[root@ip-10-166-132-86 ~]# vi /etc/hosts
+[root@ip-10-166-132-86 ~]#
+[root@ip-10-166-132-86 ~]#
+[root@ip-10-166-132-86 ~]# vi /etc/hosts
+[root@ip-10-166-132-86 ~]#
+[root@ip-10-166-132-86 ~]#
+[root@ip-10-166-132-86 ~]# ping ip-10-166-132-86.af-south-1.compute.internal
+PING ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86) 56(84) bytes of data.
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=1 ttl=64 time=0.012 ms
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=2 ttl=64 time=0.020 ms
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=3 ttl=64 time=0.014 ms
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=4 ttl=64 time=0.017 ms
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=5 ttl=64 time=0.021 ms
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=6 ttl=64 time=0.022 ms
+64 bytes from ip-10-166-132-86.af-south-1.compute.internal (10.166.132.86): icmp_seq=7 ttl=64 time=0.020 ms
+^C
+--- ip-10-166-132-86.af-south-1.compute.internal ping statistics ---
+7 packets transmitted, 7 received, 0% packet loss, time 6165ms
+rtt min/avg/max/mdev = 0.012/0.018/0.022/0.003 ms
+[root@ip-10-166-132-86 ~]#
+[root@ip-10-166-132-86 ~]#
+[root@ip-10-166-132-86 ~]# su - oracle
+Last login: Mon Dec 14 20:58:55 SAST 2026 on pts/4
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ cd $ORACLE_HOME/network/admin
+[oracle@ip-10-166-132-86 admin]$ vi tnsnames.ora
+[oracle@ip-10-166-132-86 admin]$
+[oracle@ip-10-166-132-86 admin]$
+[oracle@ip-10-166-132-86 admin]$
+[oracle@ip-10-166-132-86 admin]$
+[oracle@ip-10-166-132-86 admin]$ exit
+logout
+[root@ip-10-166-132-86 ~]# chown oracle:oinstall tnsnames.ora
+chown: cannot access 'tnsnames.ora': No such file or directory
+[root@ip-10-166-132-86 ~]# chown oracle:oinstall $ORACLE_HOME/network/admin/tnsnames.ora
+chown: cannot access '/network/admin/tnsnames.ora': No such file or directory
+[root@ip-10-166-132-86 ~]# su - oracle
+Last login: Mon Dec 14 21:57:50 SAST 2026 on pts/4
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ chown oracle:oinstall $ORACLE_HOME/network/admin/tnsnames.ora
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ chmod 644 tnsnames.ora
+chmod: cannot access 'tnsnames.ora': No such file or directory
+[oracle@ip-10-166-132-86 ~]$ chmod 644 $ORACLE_HOME/network/admin/tnsnames.ora
+[oracle@ip-10-166-132-86 ~]$ tnsping T24dev2
+
+TNS Ping Utility for Linux: Version 19.0.0.0.0 - Production on 14-DEC-2026 22:03:01
+
+Copyright (c) 1997, 2019, Oracle.  All rights reserved.
+
+Used parameter files:
+
+
+Used TNSNAMES adapter to resolve the alias
+Attempting to contact (DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = ip-10-166-132-86.af-south-1.compute.internal)(PORT = 1521)) (CONNECT_DATA = (SERVICE_NAME = T24dev2.ao.sbicdirectory.com)))
+OK (0 msec)
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus system@T24dev2
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Dec 14 22:04:24 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Enter password:
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus T24USER@T24dev2
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Dec 14 22:05:57 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Enter password:
+ERROR:
+ORA-28000: The account is locked.
+
+
+Enter user-name: ^C
+Enter password:
+ERROR:
+ORA-12162: TNS:net service name is incorrectly specified
+
+
+Enter user-name: ERROR:
+ORA-12162: TNS:net service name is incorrectly specified
+
+
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Dec 14 22:11:02 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+ERROR:
+ORA-12162: TNS:net service name is incorrectly specified
+
+
+Enter user-name: ^C
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ echo $ORACLE_SID
+
+[oracle@ip-10-166-132-86 ~]$ . oraenv
+ORACLE_SID = [oracle] ? T24dev1
+The Oracle base has been changed from /u01/app/oracle/ to /u01/app/oracle
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ echo $ORACLE_SID
+T24dev1
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Dec 14 22:13:31 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL>
+SQL>
+SQL> SELECT username,
+       account_status,
+       lock_date,
+       expiry_date,
+       profile
+FROM   dba_users
+WHERE  username = UPPER('&utilizador');  2    3    4    5    6    7
+Enter value for utilizador: T24USER
+old   7: WHERE  username = UPPER('&utilizador')
+new   7: WHERE  username = UPPER('T24USER')
+
+USERNAME
+--------------------------------------------------------------------------------
+ACCOUNT_STATUS                   LOCK_DATE EXPIRY_DA
+-------------------------------- --------- ---------
+PROFILE
+--------------------------------------------------------------------------------
+T24USER
+LOCKED(TIMED)                    14-DEC-26 14-DEC-27
+T24APP_PROFILE
+
+
+SQL>
+SQL>
+SQL> ALTER USER T24USER ACCOUNT UNLOCK;
+
+User altered.
+
+SQL> quit
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus T24USER/r23dev1_@//10.166.132.86:1521/T24dev1
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Dec 14 22:23:59 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+ERROR:
+ORA-12514: TNS:listener does not currently know of service requested in connect
+descriptor
+
+
+Enter user-name: ^C
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$
+[oracle@ip-10-166-132-86 ~]$ sqlplus T24USER@10.166.132.86:1521/T24dev1
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Mon Dec 14 22:24:35 2026
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Enter password:
+ERROR:
+ORA-12514: TNS:listener does not currently know of service requested in connect
+descriptor
+
+
+Enter user-name: ^C
+[oracle@ip-10-166-132-86 ~]$
+
+
+
+
+-- Erro da Aplicação 
+
+DataBase URL            : jdbc:oracle:thin:@(DESCRIPTION=(SDU=65535)(ADDRESS_LIST=(LOAD_BALANCE=ON)(ADDRESS=(PROTOCOL=TCP)(HOST=10.166.132.86)(PORT=1521)(SEND_BUF_SIZE=65535)(RECV_BUF_SIZE=65535))(FAILOVER=ON))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=T24dev1)(FAILOVER_MODE=(TYPE=SELECT)(METHOD=BASIC)(RETRIES=180)(DELAY=5))))
+        DataBase user           : T24USER
+        ------------------------------------------------------------------
+        Locking mode            : DATABASE
+        Locking name            :
+        ------------------------------------------------------------------
+        Current dir             : /T24BSTM/r23dev2/T24/UD
+        Hold dir                : /T24BSTM/r23dev2/T24/UD/&HOLD&
+        UD encoding             : UTF-8
+        ------------------------------------------------------------------
+        Timezone                :
+        Local                   : en_US
+        Debug enabled           : true
+        ------------------------------------------------------------------
+        JMS logger enabled      : false
+        Logger API enabled      : false
+        ------------------------------------------------------------------
+        Session monitor enabled : true
+        Session monitor host    : localhost
+        Session monitor port    : 8377
+        __________________________________________________________________
+        Project validation:
+        TAFJ Functions Version in DB   : NOT FOUND
+        TAFJ Functions Version in File : 23.0.1
+        Wrong version detected in Database
+^C[r23dev2@t24dev1_app conf]$
