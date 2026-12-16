@@ -1,0 +1,8 @@
+* Create computer object AOSDVMDBPRD00 on domain controller \\AFRANGLUADGS01.ao.sbicdirectory.com in organizational unit OU=PROD,OU=Windows,OU=Servers,OU=Tier 1 Servers,DC=ao,DC=sbicdirectory,DC=com. Access is denied.
+* An error occurred while creating the cluster and the nodes will be cleaned up. Please wait...
+* There was an error cleaning up the cluster nodes. Use Clear-ClusterNode to manually clean up the nodes.
+* There was an error cleaning up the cluster nodes. Use Clear-ClusterNode to manually clean up the nodes.
+* An error occurred while creating the cluster.
+An error occurred creating cluster 'AOSDVMDBPRD00'.
+Access is denied
+* To troubleshoot cluster creation problems, run the Validate a Configuration wizard on the servers you want to cluster.
